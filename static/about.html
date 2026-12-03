@@ -49,7 +49,8 @@
 
         <h3 class="subsection-title">Backend</h3>
         <div class="skill-grid">
-          <div class="skill-card">Spring</div>
+          <div class="skill-card">Spring Boot</div>
+          <div class="skill-card">Spring Cloud Gateway</div>
           <div class="skill-card">Node.js</div>
           <div class="skill-card">Next.js</div>
           <div class="skill-card">tRPC</div>
@@ -75,37 +76,61 @@
           <div class="skill-card">Terraform</div>
           <div class="skill-card">Prometheus</div>
         </div>
+
+        <h3 class="subsection-title">Architecture &amp; Practices</h3>
+        <div class="skill-grid">
+          <div class="skill-card">Domain-Driven Design</div>
+          <div class="skill-card">Event-Driven Architecture</div>
+          <div class="skill-card">Spec-Driven Development</div>
+          <div class="skill-card">Strangler Fig Migration</div>
+          <div class="skill-card">GitOps</div>
+          <div class="skill-card">ADR</div>
+        </div>
       </section>
 
       <section class="section">
         <h2 class="section-title">Experiences</h2>
         <ul class="bio-list">
           <li class="bio-item">
-            <span class="bio-year">MSA 전환</span>
+            <span class="bio-year">멀티테넌트 SaaS</span>
             <span class="bio-body">
-              대규모 Next.js 모놀리식 백엔드를 Java/Spring MSA로 전환
-              <span class="bio-desc">도메인 단위 무중단 이관 · Kafka 기반 이벤트 처리</span>
+              법무법인용 멀티테넌트 업무 SaaS를 Rust(axum · sqlx)로 처음부터 설계 · 개발
+              <span class="bio-desc">PostgreSQL RLS로 테넌트 격리 · 감사 기록 없는 변경을 컴파일 단계에서 차단 · ADR 40여 건 · 통합 테스트 700여 개</span>
             </span>
           </li>
           <li class="bio-item">
-            <span class="bio-year">인증 플랫폼</span>
+            <span class="bio-year">레거시 전환</span>
             <span class="bio-body">
-              독립 users 서비스로 로그인 · MFA · RBAC · 세션 인증 구축
-              <span class="bio-desc">700여 명의 권한 부여 5만여 건을 분석해 권한 모델 재설계</span>
+              약 500개 테이블의 Next.js 모놀리스를 Java/Spring으로 재작성하고 서비스 단위로 분리
+              <span class="bio-desc">Strangler Fig 이관 · Spring Cloud Gateway 경로 전환 · Transactional Outbox와 Kafka로 레거시와 정합성 유지</span>
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-year">인증 · 감사</span>
+            <span class="bio-body">
+              독립 신원 · 인증 서비스로 로그인 · 이메일 MFA · RBAC · 세션 인증 구축
+              <span class="bio-desc">700여 명의 권한 5만여 건을 분석해 권한 모델 재설계, 조회 2.5배 개선 · Kafka와 Go 릴레이로 append-only 감사 기록</span>
             </span>
           </li>
           <li class="bio-item">
             <span class="bio-year">플랫폼 · 배포</span>
             <span class="bio-body">
-              Kubernetes 위 Jenkins → ECR → ArgoCD GitOps 파이프라인 구성
-              <span class="bio-desc">Rust로 만든 API 감사 로그 도구로 레거시 API 잔존 호출을 추적해 폐기 판단 근거로 활용</span>
+              Kubernetes 개발 플랫폼과 Jenkins → ECR → ArgoCD · Helm GitOps 배포 경로 구축
+              <span class="bio-desc">레거시 Jenkins 잡 15개 통합 · Secrets Manager · ESO · IRSA로 비밀값 표준화 · Prometheus · Loki 관측</span>
             </span>
           </li>
           <li class="bio-item">
             <span class="bio-year">서비스 백엔드</span>
             <span class="bio-body">
-              구성원 700명 백오피스, 고객 14,000명 모바일 앱, Go 상담 채팅 서버
-              <span class="bio-desc">소셜 로그인 · 이벤트 기반 푸시 알림 · Amazon Bedrock 연동 자동 응답</span>
+              구성원 700명 업무 시스템, 고객 20,000명 모바일 앱, Go 상담 채팅 서버
+              <span class="bio-desc">소셜 로그인 · 이벤트 기반 푸시 알림 · Amazon Bedrock 연동 자동 응답 · Rust API 감사 로그 도구</span>
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-year">AI 개발환경</span>
+            <span class="bio-body">
+              AI 에이전트가 명세와 ADR을 기준으로 구현 · 테스트 · 리뷰하는 Spec-Driven Development 작업 흐름 구축
+              <span class="bio-desc">Git 기반 개발 문서 체계 · 작성 에이전트와 분리된 리뷰 에이전트의 승인을 merge 조건으로 설정</span>
             </span>
           </li>
         </ul>
