@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>CSFW Privacy Policy</title>
+  <style>
+    body { margin: 0; background: #fff; color: #222; font: 16px/1.7 -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px; }
+    h1 { font-size: 26px; margin: 0 0 12px; }
+    h2 { font-size: 18px; margin: 36px 0 8px; }
+    li { margin: 6px 0; }
+    a { color: #2a6fdb; }
+    @media (prefers-color-scheme: dark) { body { background: #16181c; color: #d8dce2; } a { color: #7fb0ff; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CSFW Privacy Policy</h1>
+    <p>Effective: December 10, 2026</p>
+    <p>CSFW (Chat Safe For Work) is a chat extension for Chrome that runs in the browser's side panel. You sign in with a Google account and talk with your contacts one to one or in groups. Messages are encrypted in your browser, so the operator cannot read them.</p>
+    <h2>What we get from your Google account</h2>
+    <p>When you sign in, we ask Google for two things.</p>
+    <ul>
+      <li><strong>Your account ID.</strong> The number Google gives each account. We use it to tell whose account is whose.</li>
+      <li><strong>Your email address.</strong> Used only to show, in the settings, which account you are signed in with. It is kept in your browser and is not stored on the server. It is, however, part of the sign-in certificate (ID token) that Google issues, so it passes through the server while that certificate is checked.</li>
+    </ul>
+    <p>We do not ask for your name, profile picture, contacts or anything else from your Google account. Information received from your Google account is used only as described here, in line with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+    <h2>What the server stores</h2>
+    <ul>
+      <li>Your Google account ID and the internal ID we assign to it</li>
+      <li>The public key used for encryption</li>
+      <li>Your contact list, block list and the rooms you are in (who is connected to whom)</li>
+      <li>Who sent each message, when, and how far each member has read</li>
+      <li>Encrypted messages, encrypted nicknames and encrypted group names</li>
+      <li>A value that keeps you signed in. Only a one-way hash of it is stored, and it is deleted after 90 days without use.</li>
+    </ul>
+    <h2>What the operator cannot read</h2>
+    <p>Message text, nicknames and group names are sent to the server only after being encrypted in your browser. The keys that open them are never sent to the server. The operator therefore cannot read them, and can see only who exchanged messages with whom, and when.</p>
+    <p>Your encryption keys are kept in Chrome's synced storage. If Chrome sync is on, Google's sync carries them to your other Chrome browsers signed in to the same Google account. They do not pass through the operator's server.</p>
+    <h2>Retention and deletion</h2>
+    <ul>
+      <li><strong>Messages</strong> are kept, encrypted, for 30 days and then deleted automatically.</li>
+      <li><strong>Accounts</strong> are kept until you delete them. "Delete account" in the extension's Application tab removes your account, contact list, block list and room memberships from the server at once. Messages you already sent stay in their rooms, so the others can still see them, until they are 30 days old.</li>
+      <li>Backups kept against accidents hold data for up to 35 days.</li>
+      <li>If you have already removed the extension and cannot press the button, contact us as described below.</li>
+    </ul>
+    <p>Your IP address passes through the infrastructure of our hosting provider (Amazon Web Services) when you connect. The operator does not separately record or analyze IP addresses.</p>
+    <h2>What is stored on your device</h2>
+    <p>The value that keeps you signed in, your email address and your display settings are kept in the browser's extension storage. Messages are not stored on your device. Removing the extension removes all of it.</p>
+    <h2>What we do not do</h2>
+    <ul>
+      <li>No ads, analytics or tracking code.</li>
+      <li>No selling or handing over of data to third parties.</li>
+      <li>No access to the sites you visit or to anything else in your browser.</li>
+    </ul>
+    <h2>Changes</h2>
+    <p>If this policy changes, this page is updated along with its effective date.</p>
+    <h2>Contact</h2>
+    <p>Use the publisher contact shown on the CSFW page of the Chrome Web Store.</p>
+  </main>
+</body>
+</html>
