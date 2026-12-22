@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — 김현태</title>
-  <meta name="description" content="백엔드 개발자 김현태의 기술 스택, 하는 일, 약력" />
+  <meta name="description" content="백엔드 개발자 김현태의 소개, 기술, 약력" />
   <link rel="canonical" href="https://hyeontae.gwinam.com/about" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="About — 김현태" />
-  <meta property="og:description" content="백엔드 개발자 김현태의 기술 스택, 하는 일, 약력" />
+  <meta property="og:description" content="백엔드 개발자 김현태의 소개, 기술, 약력" />
   <meta property="og:url" content="https://hyeontae.gwinam.com/about" />
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261222" />
   <script>
     (function () {
       var stored = localStorage.getItem('theme');
@@ -24,6 +24,7 @@
     <div class="container">
       <a class="brand" href="/">현태.dev</a>
       <div class="nav-links">
+        <a class="nav-link" href="/projects">Projects</a>
         <a class="nav-link" href="/about">About</a>
         <a class="nav-link" href="https://github.com/HyeonTee" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -35,103 +36,34 @@
     <div class="container">
       <h1 class="page-title">김현태</h1>
 
+      <p>
+        2024년부터 법무법인의 사내 업무 시스템과 고객 서비스 백엔드를 개발하고 운영했습니다.
+        지금은 다른 법무법인에 판매할 법률 SaaS를 설계하고, 사내 클러스터와 CI를 EKS로 옮기는 일을 함께 하고 있습니다.
+      </p>
+      <p>
+        설계와 결정은 직접 하고 구현은 AI 코딩 에이전트에 맡기는 방식으로 일합니다.
+        대신 규칙 위반이 컴파일러와 CI에서 걸리게 하고, 결과는 직접 재서 확인합니다.
+        자세한 내용은 <a href="/projects">Projects</a>에 있습니다.
+      </p>
+
       <section class="section">
         <h2 class="section-title">Skills</h2>
-
-        <h3 class="subsection-title">Languages</h3>
-        <div class="skill-grid">
-          <div class="skill-card">Java</div>
-          <div class="skill-card">TypeScript</div>
-          <div class="skill-card">Go</div>
-          <div class="skill-card">Rust</div>
-          <div class="skill-card">Python</div>
-        </div>
-
-        <h3 class="subsection-title">Backend</h3>
-        <div class="skill-grid">
-          <div class="skill-card">Spring Boot</div>
-          <div class="skill-card">Spring Cloud Gateway</div>
-          <div class="skill-card">Node.js</div>
-          <div class="skill-card">Next.js</div>
-          <div class="skill-card">tRPC</div>
-          <div class="skill-card">Prisma</div>
-        </div>
-
-        <h3 class="subsection-title">Data &amp; Messaging</h3>
-        <div class="skill-grid">
-          <div class="skill-card">PostgreSQL</div>
-          <div class="skill-card">Redis</div>
-          <div class="skill-card">MongoDB</div>
-          <div class="skill-card">Kafka</div>
-        </div>
-
-        <h3 class="subsection-title">Infra &amp; DevOps</h3>
-        <div class="skill-grid">
-          <div class="skill-card">AWS</div>
-          <div class="skill-card">Kubernetes</div>
-          <div class="skill-card">Docker</div>
-          <div class="skill-card">Helm</div>
-          <div class="skill-card">ArgoCD</div>
-          <div class="skill-card">Jenkins</div>
-          <div class="skill-card">Terraform</div>
-          <div class="skill-card">Prometheus</div>
-        </div>
-
-        <h3 class="subsection-title">Architecture &amp; Practices</h3>
-        <div class="skill-grid">
-          <div class="skill-card">Domain-Driven Design</div>
-          <div class="skill-card">Event-Driven Architecture</div>
-          <div class="skill-card">Spec-Driven Development</div>
-          <div class="skill-card">Strangler Fig Migration</div>
-          <div class="skill-card">GitOps</div>
-          <div class="skill-card">ADR</div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Experiences</h2>
         <ul class="bio-list">
           <li class="bio-item">
-            <span class="bio-year">멀티테넌트 SaaS</span>
-            <span class="bio-body">
-              법무법인용 멀티테넌트 업무 SaaS를 Rust(axum · sqlx)로 처음부터 설계 · 개발
-              <span class="bio-desc">PostgreSQL RLS로 테넌트 격리 · 감사 기록 없는 변경을 컴파일 단계에서 차단 · ADR 40여 건 · 통합 테스트 700여 개</span>
-            </span>
+            <span class="bio-year">백엔드</span>
+            <span class="bio-body">Rust(axum · sqlx), TypeScript · Node.js(Next.js · tRPC · Prisma), Java · Spring Boot, Go</span>
           </li>
           <li class="bio-item">
-            <span class="bio-year">레거시 전환</span>
-            <span class="bio-body">
-              약 500개 테이블의 Next.js 모놀리스를 Java/Spring으로 재작성하고 서비스 단위로 분리
-              <span class="bio-desc">Strangler Fig 이관 · Spring Cloud Gateway 경로 전환 · Transactional Outbox와 Kafka로 레거시와 정합성 유지</span>
-            </span>
+            <span class="bio-year">데이터</span>
+            <span class="bio-body">PostgreSQL(RLS, 쿼리 튜닝), Redis, Kafka</span>
           </li>
           <li class="bio-item">
-            <span class="bio-year">인증 · 감사</span>
-            <span class="bio-body">
-              독립 신원 · 인증 서비스로 로그인 · 이메일 MFA · RBAC · 세션 인증 구축
-              <span class="bio-desc">700여 명의 권한 5만여 건을 분석해 권한 모델 재설계, 조회 2.5배 개선 · Kafka와 Go 릴레이로 append-only 감사 기록</span>
-            </span>
+            <span class="bio-year">인프라</span>
+            <span class="bio-body">AWS(ECS Fargate · EKS · RDS · S3), Kubernetes, Docker, OpenTofu, Argo CD, Helm, Jenkins</span>
           </li>
           <li class="bio-item">
-            <span class="bio-year">플랫폼 · 배포</span>
-            <span class="bio-body">
-              Kubernetes 개발 플랫폼과 Jenkins → ECR → ArgoCD · Helm GitOps 배포 경로 구축
-              <span class="bio-desc">레거시 Jenkins 잡 15개 통합 · Secrets Manager · ESO · IRSA로 비밀값 표준화 · Prometheus · Loki 관측</span>
-            </span>
-          </li>
-          <li class="bio-item">
-            <span class="bio-year">서비스 백엔드</span>
-            <span class="bio-body">
-              구성원 700명 업무 시스템, 고객 20,000명 모바일 앱, Go 상담 채팅 서버
-              <span class="bio-desc">소셜 로그인 · 이벤트 기반 푸시 알림 · Amazon Bedrock 연동 자동 응답 · Rust API 감사 로그 도구</span>
-            </span>
-          </li>
-          <li class="bio-item">
-            <span class="bio-year">AI 개발환경</span>
-            <span class="bio-body">
-              AI 에이전트가 명세와 ADR을 기준으로 구현 · 테스트 · 리뷰하는 Spec-Driven Development 작업 흐름 구축
-              <span class="bio-desc">Git 기반 개발 문서 체계 · 작성 에이전트와 분리된 리뷰 에이전트의 승인을 merge 조건으로 설정</span>
-            </span>
+            <span class="bio-year">그 밖</span>
+            <span class="bio-body">React, Python, AWS Bedrock, Prometheus</span>
           </li>
         </ul>
       </section>
@@ -154,7 +86,7 @@
             <span class="bio-year">2024.08 — <span id="current-date">현재</span></span>
             <span class="bio-body">
               스카이즈코리아 개발팀
-              <span class="bio-desc">법무법인 대륜 IT 계열사 · 백엔드 개발자</span>
+              <span class="bio-desc">법무법인 대륜 IT 계열사 · 백엔드 개발자 — 사내 업무 시스템, 고객 서비스, 법률 SaaS, 사내 인프라</span>
             </span>
           </li>
         </ul>

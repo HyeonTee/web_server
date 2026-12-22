@@ -14,6 +14,10 @@ pub fn about(_req: &Request) -> Response {
     serve("static/about.html")
 }
 
+pub fn projects(_req: &Request) -> Response {
+    serve("static/projects.html")
+}
+
 pub fn assets(req: &Request) -> Response {
     let rel = req.path.trim_start_matches('/');
     serve(rel)

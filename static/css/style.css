@@ -64,6 +64,7 @@ p { margin: 0 0 1em 0; }
 }
 
 main {
+  word-break: keep-all;
   padding-top: 88px;   /* leave room for fixed navbar */
   padding-bottom: 60px;
 }
@@ -232,6 +233,26 @@ main {
 }
 .bio-body { flex: 1; }
 .bio-desc { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+/* ---------- Projects ---------- */
+.project { scroll-margin-top: 72px; word-break: keep-all; }
+.project-period, .project-stack { color: var(--muted); font-size: 0.9rem; }
+.project-points { margin: 0 0 1em; }
+.project-points dt { font-weight: 700; margin-top: 14px; }
+.project-points dd { margin: 2px 0 0; }
+.project-card {
+  display: block;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--fg);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  word-break: keep-all;
+}
+.project-card:hover { text-decoration: none; background: var(--card-hover-bg); }
+.project-card strong, .project-card span { display: block; }
+.project-card span { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
 
 /* ---------- Contact ---------- */
 .contact-list {

@@ -17,6 +17,7 @@ fn main() {
             .wrap(Logger)
             .get("/", static_files::index)
             .get("/about", static_files::about)
+            .get("/projects", static_files::projects)
             .get("/static/*", static_files::assets),
     );
 
