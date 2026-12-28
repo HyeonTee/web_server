@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — 김현태</title>
-  <meta name="description" content="백엔드 개발자 김현태가 한 일: 멀티테넌트 법률 SaaS, 사내 플랫폼 EKS 이관, AI 에이전트 개발 체계" />
+  <meta name="description" content="백엔드 개발자 김현태가 한 일: 법률 업무 SaaS와 마켓플레이스 라잇나우, 사내 플랫폼 EKS 이관, 법무법인 업무 시스템" />
   <link rel="canonical" href="https://hyeontae.gwinam.com/projects" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Projects — 김현태" />
-  <meta property="og:description" content="백엔드 개발자 김현태가 한 일: 멀티테넌트 법률 SaaS, 사내 플랫폼 EKS 이관, AI 에이전트 개발 체계" />
+  <meta property="og:description" content="백엔드 개발자 김현태가 한 일: 법률 업무 SaaS와 마켓플레이스 라잇나우, 사내 플랫폼 EKS 이관, 법무법인 업무 시스템" />
   <meta property="og:url" content="https://hyeontae.gwinam.com/projects" />
-  <link rel="stylesheet" href="/static/css/style.css?v=20261222" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261228" />
   <script>
     (function () {
       var stored = localStorage.getItem('theme');
@@ -35,89 +35,112 @@
   <main>
     <div class="container">
       <h1 class="page-title">Projects</h1>
-      <p>어떤 문제가 있었고, 무엇을 골랐고, 어떻게 되었는지를 적었습니다.</p>
+      <p>프로젝트마다 결과를 먼저 적고, 맡은 일과 그렇게 정한 이유를 이어서 적었습니다.</p>
 
       <section class="section project" id="lawsaas">
-        <h2 class="section-title">라잇나우 — 멀티테넌트 법률 SaaS</h2>
+        <h2 class="section-title">라잇나우 — 법률 업무 SaaS · 마켓플레이스 · AI</h2>
         <p class="project-period">2026.10 — 현재 · <a href="https://www.rightsnowlaw.com/" target="_blank" rel="noopener">rightsnowlaw.com</a></p>
-        <p>여러 법무법인이 함께 쓰는 업무 시스템과, 의뢰인이 변호사를 찾아 상담을 예약하는 마켓플레이스입니다. 빈 저장소에서 혼자 시작해 아키텍처, 인프라, 개발 규칙을 갖춘 뒤 여러 명이 함께 개발하는 프로젝트로 넓혔습니다. 설계와 결정은 직접 하고, 구현은 AI 코딩 에이전트에 맡깁니다.</p>
+        <p class="project-lead">법무법인과 의뢰인을 잇는 법률 플랫폼을 빈 저장소에서 설계해 출시했습니다.</p>
+        <p>법무법인은 업무 시스템에서 상담·일정·정산을 관리하고, 의뢰인은 마켓플레이스에서 변호사를 찾아 상담을 예약하고 결제합니다. AI는 상담 녹취와 사건 내용을 정리합니다.</p>
         <dl class="project-points">
-          <dt>혼자 시작해 함께 개발하는 구조로</dt>
-          <dd>모듈 구조와 데이터 모델, AWS 인프라, CI와 배포 경로를 처음부터 혼자 구성했습니다. 다른 사람이 들어와도 같은 기준으로 일할 수 있게 결정은 ADR로, 기능 명세는 문서 하나로 모으고, 리뷰와 병합 규칙을 정했습니다. 지금은 다른 개발자들도 같은 저장소에서 기능을 만들어 배포합니다.</dd>
-          <dt>법인 사이의 데이터를 섞이지 않게</dt>
-          <dd>한 데이터베이스를 여러 법인이 함께 쓰므로 조회 조건 하나만 빠져도 사고가 됩니다. 그래서 Rust 타입과 PostgreSQL RLS 두 겹으로 막았습니다. 법인 문맥이 없으면 코드가 컴파일되지 않고, 배포할 때마다 모든 테이블의 정책 적용 여부를 검사합니다.</dd>
-          <dt>출시하면 바꾸기 어려운 것부터</dt>
-          <dd>운영 데이터가 쌓이기 전에 암호문에 키 세대를 넣어 키를 교체할 수 있게 했습니다. 소비자 개인정보가 있는 테이블에는 본인 행만 보이는 정책을 걸었습니다.</dd>
-          <dt>큰 구조보다 작은 운영</dt>
-          <dd>적은 인원이 운영하는 시스템이라 마이크로서비스 대신 모듈러 모놀리스를 골랐습니다. 모듈의 경계와 의존 방향은 CI가 검사합니다. 비동기 처리는 메시지 브로커 없이 DB outbox와 worker로 합니다.</dd>
-          <dt>느린 곳은 재고 나서 고치기</dt>
-          <dd>뒤쪽으로 갈수록 느려지던 목록 조회와 첫 화면의 전송량을 측정하고 줄였습니다. 출시 전에는 코드 전체를 검수해 교착과 중복 예약 같은 동시성 버그를 재현하고 고쳤습니다.</dd>
-          <dt>비용을 정해 놓은 모니터링</dt>
-          <dd>API마다 지표를 쌓지 않고 기능 영역으로 묶어 수집 비용을 낮췄습니다. SLO와 오류 예산 경보도 코드로 관리합니다.</dd>
+          <dt>아키텍처를 백지에서 단독 설계</dt>
+          <dd>기술 선택, 모듈 경계, 데이터 모델, 인증, AWS 인프라, 배포 경로를 직접 결정하고 이유를 ADR로 남겼습니다. 기능 명세와 리뷰·병합 규칙도 갖춰, 지금은 여러 개발자가 같은 구조 위에서 기능을 만들어 배포합니다.</dd>
+          <dt>하나의 백엔드, 분리된 두 서비스</dt>
+          <dd>적은 인원이 운영하는 시스템이라 마이크로서비스 대신 Rust 모듈러 모놀리스를 골랐습니다. 업무 시스템과 마켓플레이스는 코드베이스를 함께 쓰지만 실행 프로세스, DB 권한, 암호화 키는 나뉘어 있습니다. 둘 사이의 데이터는 메시지 브로커 없이 DB outbox 이벤트로 전달합니다.</dd>
+          <dt>AI 비서</dt>
+          <dd>상담 녹취를 받아써 요약·쟁점·시간순으로 정리하고, 녹취 내용에 대한 질문에 답합니다. AI 서버는 DB에 접근하지 못하게 분리해 개인정보가 드러나는 범위를 줄였습니다.</dd>
+          <dt>법인 간 데이터 격리</dt>
+          <dd>여러 법인이 데이터베이스를 함께 쓰므로 조회 조건 하나만 빠져도 사고가 됩니다. 그래서 Rust 타입과 PostgreSQL RLS로 이중 차단하고, 배포할 때마다 모든 테이블의 적용 여부를 검사합니다.</dd>
+          <dt>개인정보 보호</dt>
+          <dd>연락처 같은 개인정보는 필드 단위로 암호화하고 블라인드 인덱스로 검색합니다. 운영 데이터가 쌓이기 전에 암호화 키를 교체할 수 있는 구조도 마련했습니다.</dd>
+          <dt>안정성과 배포</dt>
+          <dd>출시 전 백엔드 전체를 검수해 교착과 중복 예약을 재현하고 고쳤습니다. 실행 환경은 OpenTofu로 코드화했고, 병합만으로 개발·운영 환경에 배포됩니다.</dd>
         </dl>
-        <p class="project-stack">Rust(axum · sqlx) · PostgreSQL · React · Next.js · AWS ECS Fargate · RDS · Bedrock · OpenTofu</p>
+        <p class="project-stack">Rust(axum · sqlx) · PostgreSQL · React · Next.js · Python · AWS ECS Fargate · RDS · Bedrock · OpenTofu</p>
       </section>
 
       <section class="section project" id="platform">
-        <h2 class="section-title">사내 플랫폼 EKS 이관</h2>
+        <h2 class="section-title">사내 플랫폼 — EKS 이관 · 통합 인증 · 운영 도구</h2>
         <p class="project-period">2026.11 — 현재</p>
-        <p>흩어져 있던 사내 프로그램과 CI를 EKS 위의 표준 플랫폼으로 모으는 일입니다. 실사, 설계 결정, 전환과 검증을 혼자 맡았습니다. 구현에는 AI 코딩 에이전트를 썼습니다.</p>
+        <p class="project-lead">지원이 끝난 클러스터와 단독 서버 CI를 EKS로 옮기고 배포를 자동화했습니다.</p>
+        <p>EKS 이관은 실사부터 설계, 전환, 검증까지 혼자 맡았습니다.</p>
         <dl class="project-points">
-          <dt>지원이 끝난 클러스터 교체</dt>
-          <dd>kubeadm 클러스터를 실사부터 철거까지 6일 만에 EKS로 바꿨습니다. 배치와 CI는 짧게 멈추고 옮긴 뒤, 실행 기록과 파일이 앞뒤로 같은지 확인했습니다.</dd>
-          <dt>화면에만 있던 CI를 코드로</dt>
-          <dd>레거시 Jenkins 잡을 Jenkinsfile과 잡 목록으로 옮겼습니다. 고정 AWS 키는 Pod Identity로, 자격 증명은 Secrets Manager로 바꿨습니다.</dd>
-          <dt>안 쓰는 것 정리</dt>
-          <dd>쓰지 않게 된 VPN과 단독 CI 서버를 없애 고정비를 줄였습니다.</dd>
-          <dt>빌드 실패 원인을 채팅으로</dt>
-          <dd>실패 로그를 LLM이 읽고 원인을 채팅 스레드에 답하는 서비스를 Go로 만들었습니다.</dd>
+          <dt>클러스터 교체</dt>
+          <dd>kubeadm에서 돌던 Dagster와 Jenkins를 EKS로 옮기고, 전후 데이터가 일치하는지 확인한 뒤 옛 클러스터를 철거했습니다.</dd>
+          <dt>CI/CD 표준화</dt>
+          <dd>화면에서만 관리하던 배포 작업을 코드로 옮기고, 사내 업무 시스템의 운영 배포를 병합 한 번으로 단순화했습니다.</dd>
+          <dt>보안과 비용</dt>
+          <dd>평문 자격 증명과 고정 AWS 키를 없애고, 쓰지 않는 VPN과 서버를 정리해 고정비를 줄였습니다.</dd>
+          <dt>통합 인증</dt>
+          <dd>앱마다 따로였던 로그인을 하나로 묶는 OIDC 인증 서버와 gateway를 설계해 그룹웨어 개발 환경에 적용했습니다.</dd>
+          <dt>운영 도구</dt>
+          <dd>빌드 실패 원인을 LLM이 분석해 채팅으로 알리는 서비스와 환경변수 관리 콘솔을 만들었습니다.</dd>
         </dl>
-        <p class="project-stack">AWS EKS · Karpenter · OpenTofu · Argo CD · Jenkins · External Secrets · CloudNativePG · Go</p>
-      </section>
-
-      <section class="section project" id="ai">
-        <h2 class="section-title">AI 에이전트와 개발하는 체계</h2>
-        <p class="project-period">2026.10 — 현재</p>
-        <p>코드를 AI가 많이 쓰면 사람이 모든 줄을 읽기 어렵습니다. 그래서 다 읽지 않아도 규칙 위반이 드러나는 구조를 만드는 데 힘을 썼습니다.</p>
-        <dl class="project-points">
-          <dt>쓰는 에이전트와 리뷰하는 에이전트를 분리</dt>
-          <dd>다른 에이전트의 승인이 있어야 병합합니다. 지금까지 700건이 넘는 PR을 이렇게 병합했습니다. 결제 확인이 끝나지 않는 문제처럼 병합 전에 리뷰가 잡아낸 것도 있습니다.</dd>
-          <dt>규칙은 타입과 CI가 검사</dt>
-          <dd>인가가 빠진 핸들러, 위험한 마이그레이션, 모듈 의존 방향 같은 규칙을 CI 검사로 만들었습니다. 이 검사를 약하게 하는 변경은 따로 표시되고, 제가 승인해야 들어갑니다.</dd>
-          <dt>문서가 먼저</dt>
-          <dd>구현하기 전에 질문 목록으로 빈 곳을 채우고, 결정은 ADR로 남깁니다. 코드보다 명세 문서를 먼저 고칩니다.</dd>
-          <dt>한계도 적어 두기</dt>
-          <dd>에이전트의 보고는 틀릴 수 있습니다. 그래서 화면은 개발 환경에서 직접 보고, 성능은 다시 재서 확인합니다.</dd>
-        </dl>
-        <p class="project-stack">Claude Code · Kiro · ADR · CI 정적 검사</p>
+        <p class="project-stack">AWS EKS · Karpenter · OpenTofu · Argo CD · Jenkins · Java · Spring Boot · OIDC · Go</p>
       </section>
 
       <section class="section project" id="daeryuntop">
         <h2 class="section-title">대륜탑 — 법무법인 사내 업무 시스템</h2>
         <p class="project-period">2024.08 — 현재</p>
-        <p>구성원 약 700명이 쓰는 웹·앱 업무 시스템입니다. 테이블 550여 개, API 파일 1,400여 개 규모의 서버를 여러 개발자와 함께 만들었고, 저장소에서 커밋이 가장 많은 기여자입니다. 사건, 배당, 일정, 문서함, 업무시간, 성과 관리의 설계와 API를 맡았습니다.</p>
+        <p class="project-lead">구성원 약 700명이 쓰는 업무 시스템을 최다 기여자로 개발·운영하고 있습니다.</p>
         <dl class="project-points">
-          <dt>조회 병목 개선</dt>
-          <dd>느린 조회를 EXPLAIN ANALYZE로 분석하고, 복합 인덱스와 쿼리 구조를 바꿨습니다.</dd>
-          <dt>API 사용 기록 도구</dt>
-          <dd>주소별 호출 이력과 지연을 보여 주는 감사 로그 도구를 Rust 단일 바이너리로 만들었습니다. 디버깅하거나 안 쓰는 API를 골라낼 때 씁니다.</dd>
-          <dt>Java/Spring 전환</dt>
-          <dd>이 모놀리스를 Java/Spring 서비스로 나누어 EKS로 옮기고 있습니다. 제가 설계 문서를 쓰고 인증 서비스, gateway, 감사 이벤트 릴레이 같은 초기 구성을 마쳤고, 지금은 팀원들이 이어서 진행하고 있습니다.</dd>
+          <dt>핵심 도메인 개발</dt>
+          <dd>기존 솔루션의 업무 흐름을 분석해 사건, 배당, 일정, 문서함, 업무시간, 성과 관리를 자체 시스템으로 구현했습니다.</dd>
+          <dt>조회 성능 개선</dt>
+          <dd>실행 계획을 분석해 인덱스와 쿼리 구조를 바꾸고, 핵심 업무 화면의 조회 병목을 해소했습니다.</dd>
+          <dt>Java/Spring 전환 설계</dt>
+          <dd>테이블 550여 개를 쓰는 모놀리스를 서비스 중단 없이 도메인별로 옮기는 전환을 설계했습니다. 인증 서비스, gateway, 이벤트 발행 구조의 초기 구성을 마치고 팀에 인계했고, 지금은 팀원들이 이어서 진행하고 있습니다.</dd>
+          <dt>권한 체계 재설계</dt>
+          <dd>권한 그룹이 계속 늘어나는 원인을 데이터로 찾아 권한 단위를 화면 기준으로 다시 정의했습니다.</dd>
+          <dt>API 감사 로그 도구</dt>
+          <dd>호출 이력과 지연을 조회하는 도구를 Rust로 만들었습니다. 디버깅과 레거시 API 폐기 판단에 씁니다.</dd>
         </dl>
-        <p class="project-stack">Next.js · TypeScript · tRPC · Prisma · PostgreSQL · Rust · Java · Spring Boot · Kafka</p>
+        <p class="project-stack">TypeScript · Next.js · tRPC · Prisma · PostgreSQL · Java · Spring Boot · Kafka · Rust · Go</p>
       </section>
 
       <section class="section project" id="client">
-        <h2 class="section-title">대륜 아너스 · 대륜톡 — 고객 서비스</h2>
-        <p class="project-period"><a href="https://play.google.com/store/apps/details?id=com.daeryunlaw.app&amp;hl=ko" target="_blank" rel="noopener">Google Play에서 보기</a></p>
-        <p>의뢰인 약 20,000명이 쓰는 앱 대륜 아너스(옛 이름 MY 대륜)와 상담 채팅의 백엔드입니다.</p>
+        <h2 class="section-title">대륜 아너스 — 고객 사건 조회 서비스</h2>
+        <p class="project-period"><a href="https://play.google.com/store/apps/details?id=com.daeryunlaw.app&amp;hl=ko" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/kr/app/%EB%8C%80%EB%A5%9C-%EC%95%84%EB%84%88%EC%8A%A4/id6744432871" target="_blank" rel="noopener">App Store</a></p>
+        <p class="project-lead">고객 약 20,000명이 쓰는 앱·웹의 "나의 사건 현황"을 초기 설계부터 구현했습니다.</p>
         <dl class="project-points">
-          <dt>나의 사건 현황</dt>
-          <dd>사건 진행, 계약과 납부, 문서, 1:1 문의를 한 화면에 모으는 기능을 초기 설계부터 구현했습니다. 네이버·카카오·구글 로그인과 사건 진행 푸시 알림도 만들었습니다.</dd>
-          <dt>상담 채팅 서버</dt>
-          <dd>Go 채팅 서버에 Amazon Bedrock 자동 응답을 붙이고, API 서버와 웹소켓 서버를 나눴습니다. EC2 한 대에서 돌던 서버를 Kubernetes로 옮겼습니다.</dd>
+          <dt>사건 현황</dt>
+          <dd>사건 진행, 계약과 납부, 문서, 1:1 문의를 한 화면에서 확인하게 했습니다.</dd>
+          <dt>소셜 로그인</dt>
+          <dd>네이버·카카오·구글 로그인을 웹과 앱이 함께 쓰는 인증 흐름으로 설계했습니다.</dd>
+          <dt>푸시 알림</dt>
+          <dd>사건이 진행되면 알림을 보내고 발송 이력을 관리합니다. 만료된 기기 토큰은 정리해 불필요한 재전송을 막습니다.</dd>
         </dl>
-        <p class="project-stack">Go · WebSocket · TypeScript · AWS Bedrock · Kubernetes</p>
+        <p class="project-stack">TypeScript · Next.js</p>
+      </section>
+
+      <section class="section project" id="daeryuntalk">
+        <h2 class="section-title">대륜톡 — 고객 상담 채팅</h2>
+        <p class="project-period">2026.01 — 현재</p>
+        <p class="project-lead">상담 채팅에 AI 자동 응답을 연동하고 채팅 기능을 개발했습니다.</p>
+        <dl class="project-points">
+          <dt>AI 자동 응답</dt>
+          <dd>Amazon Bedrock 기반 응답을 상담 접수 흐름에 연동해 첫 문의에 자동으로 답합니다.</dd>
+          <dt>업무 시스템 연동</dt>
+          <dd>의뢰인이 채팅으로 보낸 파일을 대륜탑 사건 문서함에 자동으로 등록합니다.</dd>
+          <dt>채팅 기능</dt>
+          <dd>메시지 읽음 표시를 실시간으로 전달하고, API와 웹소켓 서버의 실행 구조를 나눴습니다.</dd>
+        </dl>
+        <p class="project-stack">Go · WebSocket · AWS Bedrock</p>
+      </section>
+
+      <section class="section project" id="ai">
+        <h2 class="section-title">AI 활용 개발</h2>
+        <p class="project-lead">설계·결정·검증은 직접 하고, 구현은 AI 코딩 에이전트에 맡깁니다.</p>
+        <p>AI가 쓴 코드를 사람이 모두 읽기는 어렵습니다. 그래서 다 읽지 않아도 규칙 위반이 드러나는 체계를 만들었습니다.</p>
+        <dl class="project-points">
+          <dt>교차 리뷰</dt>
+          <dd>코드를 쓴 에이전트와 다른 에이전트가 승인해야 병합합니다. 지금까지 700건이 넘는 PR을 이렇게 병합했습니다.</dd>
+          <dt>자동 검증</dt>
+          <dd>인가 누락, 위험한 마이그레이션, 개인정보 접근 기록 누락을 타입과 CI로 막습니다. 검사를 약하게 하는 변경은 CI가 따로 표시하고, 제가 승인해야 들어갑니다.</dd>
+          <dt>문서 우선</dt>
+          <dd>구현하기 전에 기획의 빈틈을 질문으로 채워 ADR과 명세로 남기고, 코드보다 문서를 먼저 고칩니다.</dd>
+        </dl>
+        <p class="project-stack">Claude Code · Kiro · ADR · CI 정적 검사</p>
       </section>
 
       <section class="section project" id="web-server">

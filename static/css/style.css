@@ -237,6 +237,7 @@ main {
 /* ---------- Projects ---------- */
 .project { scroll-margin-top: 72px; word-break: keep-all; }
 .project-period, .project-stack { color: var(--muted); font-size: 0.9rem; }
+.project-lead { font-weight: 700; font-size: 1.05rem; }
 .project-points { margin: 0 0 1em; }
 .project-points dt { font-weight: 700; margin-top: 14px; }
 .project-points dd { margin: 2px 0 0; }
