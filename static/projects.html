@@ -143,17 +143,16 @@
         <p class="project-stack">Claude Code · Kiro · ADR · CI 정적 검사</p>
       </section>
 
-      <section class="section project" id="web-server">
-        <h2 class="section-title">이 사이트와 Rust 웹 서버</h2>
-        <p class="project-period">개인 프로젝트</p>
-        <p>HTTP 요청이 처리되는 과정을 직접 만들어 보려고 웹 프레임워크와 비동기 런타임 없이 만든 서버입니다.</p>
+      <section class="section project" id="opensource">
+        <h2 class="section-title">Rust 오픈소스</h2>
+        <p class="project-period">개인 프로젝트 · <a href="https://crates.io/users/HyeonTee" target="_blank" rel="noopener">crates.io</a></p>
+        <p class="project-lead">직접 만들어 crates.io에 공개한 크레이트입니다.</p>
         <dl class="project-points">
-          <dt>직접 만든 것</dt>
-          <dd>스레드 풀, 요청 파싱, 라우터와 미들웨어 체인, 경로 탈출을 막는 정적 파일 응답을 구현했습니다.</dd>
-          <dt>운영은 더 단순하게</dt>
-          <dd>처음에는 EC2와 nginx 뒤에서 운영했습니다. 정적 페이지뿐이라 지금은 S3와 CloudFront로 옮겼고, Rust 서버는 로컬 개발에만 씁니다.</dd>
+          <dt>hoga — <a href="https://crates.io/crates/hoga" target="_blank" rel="noopener">crates.io</a> · <a href="https://github.com/HyeonTee/hoga" target="_blank" rel="noopener">GitHub</a></dt>
+          <dd>국내 증권사의 Open API를 하나의 인터페이스로 쓰는 비동기 SDK입니다. 한국투자증권과 키움증권의 시세, 잔고, 주문, 실시간 데이터를 지원하고, 계좌 없이 테스트할 수 있는 가짜 증권사도 제공합니다.</dd>
+          <dt>cargo-underive — <a href="https://crates.io/crates/cargo-underive" target="_blank" rel="noopener">crates.io</a> · <a href="https://github.com/HyeonTee/cargo-underive" target="_blank" rel="noopener">GitHub</a></dt>
+          <dd>쓰이지 않는 derive를 찾아 제거하는 cargo 명령입니다. derive를 빼고 컴파일해 본 결과로 판단하므로, 쓰이고 있는 derive는 보고하지 않습니다.</dd>
         </dl>
-        <p class="project-stack">Rust · S3 · CloudFront · GitHub Actions(OIDC) · <a href="https://github.com/HyeonTee/web_server" target="_blank" rel="noopener">소스 보기</a></p>
       </section>
     </div>
   </main>
